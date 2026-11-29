@@ -29,6 +29,10 @@ Releases up to `v0.34.1-musl` hold no dashboard.
 2. Push, then Actions, "Build Rustrak for musl", Run workflow, with the same tag. With `publish` off (the default) the
    run only builds and leaves the files as an artifact of the run, to check first; with `publish` on it also makes the
    release.
+3. To release the files already checked instead of building again, run it with `publish` on and `run-id` set to the
+   number of that run. The release is made only if that run is a successful run of this workflow, from the same commit
+   or one before it, built from the commit of the same tag, and its artifact downloads with the SHA-256 recorded in the
+   run. Artifacts expire after the repository's retention period (90 days); after that, build again.
 
 The run stops if the pinned commit is not the commit of that tag. It has two jobs. `build` compiles on `alpine:3.24`
 with `git`, `apk`, `rustup` and `npm` (to install the pnpm version upstream pins), with read-only permissions and no
